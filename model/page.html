@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@500;700;800&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel=stylesheet>
+<style>*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#fff;color:#0b1c3f;font-family:Archivo}
+.bg{position:absolute;inset:0;background:linear-gradient(#fff 0 76%,#e9ebef 84%,#fafbfc 100%)}
+svg.w{position:absolute;inset:0;width:1920px;height:1080px}.car{position:absolute;inset:0;width:1920px;height:1080px}
+header{position:absolute;left:0;right:0;top:0;height:64px;background:#e6e8ec;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+header b{font:800 34px Jost;letter-spacing:-.5px}nav{display:flex;gap:44px;font-size:18px;font-weight:600}
+.steps{position:absolute;left:48px;top:112px;list-style:none;padding:0;font-size:20px;font-weight:600;color:#5b6780}.steps li{padding:7px 0}.steps .on{color:#d30f27;font-size:21px;font-weight:800}
+.lock{position:absolute;top:104px;left:0;right:0;text-align:center;font:700 26px Jost;}.lock i{font-style:normal;color:#d30f27}
+.foot{position:absolute;left:48px;right:48px;bottom:40px;display:flex;justify-content:space-between;align-items:end;font-size:20px;font-weight:600}
+h2{font:400 64px/1 Anton;letter-spacing:.5px;text-transform:uppercase}</style><body><script>
+const k=new URLSearchParams(location.search).get('k');
+const word=(o,y0,h)=>`<svg class=w viewBox="0 0 1920 1080"><g id=wd data-y=${y0} data-h=${h} opacity=${o}><text style="font:400 400px Anton" fill="#0a2550">REDBULL</text></g></svg>`;
+const ST=['Whole car','Bodywork off','Engine','Wheels','Every part'];
+const steps=n=>`<ol class=steps>${ST.map((s,i)=>`<li class="${i==n?'on':''}">${s}`).join('')}</ol>`;
+const P={side:()=>`<div class=lock>Oracle <i>Red Bull</i> Racing</div>`+word(1,172,528)+`<img class=car src=raw/side.png><div class=foot><span>Scroll to take it apart</span></div>`,
+open:()=>word(.10,172,528)+`<img class=car src=raw/open.png>`+steps(1)+`<div class=foot><h2>Lift the bodywork.</h2></div>`,
+full:()=>word(.10,176,760)+`<img class=car src=raw/full.png>`+steps(4)+`<div class=foot style="justify-content:flex-end"><h2>Every last part.</h2></div>`};
+document.body.innerHTML='<div class=bg></div>'+P[k]()+`<header><b>Red Bull</b><nav><span>The car</span><span>Inside</span><span>Drivers</span><span>Races</span></nav></header>`;
+document.fonts.load('400 400px Anton').then(()=>{const g=document.getElementById('wd'),t=g.firstChild,b=t.getBBox(),L=t.getComputedTextLength(),cap=400*.8604;const w=1560;t.setAttribute('transform',`translate(${(1920-w)/2} ${+g.dataset.y+ +g.dataset.h}) scale(${w/L} ${g.dataset.h/cap})`)});
+</script>

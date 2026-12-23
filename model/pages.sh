@@ -1,0 +1,1 @@
+. ./env.sh; mkdir -p $S/f1hi; p(){ BG="--allow-file-access-from-files" sh shot.sh "file:///C:/RedBullF1/model/page.html?k=$1" "$(cygpath -w $S/f1hi/$2.png)" 1920 1080 2 >/dev/null; }; p side 5-red-bull-f1; p open 5b-red-bull-f1-bodywork-off; p full 5c-red-bull-f1-every-part; r down.py -- $S/f1hi C:/RedBullF1/designs

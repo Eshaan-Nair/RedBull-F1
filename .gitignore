@@ -1,0 +1,11 @@
+# big 3D files: too large for GitHub, and they can be rebuilt from the scripts
+*.blend
+*.blend1
+*.glb
+# working files
+__pycache__/
+model/raw/
+model/frames/
+first-car/raw/
+# the poster is someone else's artwork
+model/ref/

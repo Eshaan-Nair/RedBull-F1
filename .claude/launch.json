@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"redbull-f1","runtimeExecutable":"node","runtimeArgs":["serve.mjs"],"port":5190}]}

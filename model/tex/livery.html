@@ -1,0 +1,45 @@
+<!doctype html><link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700;800&family=Barlow:wght@600;700&family=Roboto+Slab:wght@800&family=Archivo:wdth,wght@62..125,500..900&display=swap" rel=stylesheet>
+<style>*{margin:0}svg{display:block;width:100vw;height:100vh}.m{position:absolute}</style><body><script>
+const q=new URLSearchParams(location.search),k=q.get('k'),R=q.get('s')=='R';
+const NV='#0b1c3f',RD='#e3122b',YE='#ffc510',WH='#eef1f6';
+let vb,out='';
+const T=(s,x,y,h,w,o={})=>{ // text fitted into a box: centre x, centre y, cap height, width
+  const id='t'+Math.random().toString(36).slice(2); out+=`<g class=fit data-x=${x} data-y=${y} data-h=${h} data-w=${w} data-r=${o.r||0}><text style="font:${o.f||'700 100px Jost'};${o.c||''}" fill="${o.fill||WH}">${s}</text></g>`};
+const G=(cx,s)=>out+=`<g ${R&&cx!==null?`transform="translate(${2*cx} 0) scale(-1 1)"`:''}>${s}</g>`;
+const oracle=(x,y,w,h,c=WH)=>{const W=600,H=100;G(x+w/2,`<g transform="translate(${x} ${y}) scale(${w/W} ${h/H})" fill=none stroke="${c}" stroke-width=17 stroke-linejoin=miter>
+<path d="M48 8.5h38a41.5 41.5 0 0 1 0 83h-38a41.5 41.5 0 0 1 0-83z" transform="translate(2 0) scale(.86 1)"/>
+<path d="M132 100V8.5h52a23 23 0 0 1 0 46h-40M165 54l42 44"/><path d="M214 100l52-88 52 88M243 76h48" />
+<path d="M412 8.5h-46a41.5 41.5 0 0 0 0 83h46" /><path d="M428 0v72a19 19 0 0 0 19 19.5h54"/><path d="M596 8.5h-50a34 34 0 0 0 -34 41.5a34 34 0 0 0 34 41.5h50M514 50h74"/></g>`)};
+const bybit=(x,y,h,w)=>{T(`BYB<tspan fill="${YE}">I</tspan>T`,x,y,h,w,{f:'700 100px Barlow'})};
+if(k=='body'||k=='tub'){const B=k=='body'; vb='-3 370 1306 265';
+ out+=`<rect x=-3 y=370 width=1306 height=265 fill="${NV}"/>`;
+ out+=`<path d="M-3 370H128C118 470 104 560 92 640H-3z" fill="${YE}"/><path d="M128 370c-10 100-24 190-36 270h9c13-80 27-170 37-270z" fill="${RD}"/>`;
+ out+=`<g transform="translate(166 506) scale(.30 .52)"><g id=nb></g></g>`;
+ out+=`<path d="M383 493l4 6h44v-6zM507 493v6h16l3-6z" fill="${RD}"/>`; bybit(469,497,17,66);
+ out+=`<path d="M378 552C430 530 480 527 527 521 C590 545 650 560 720 580S880 599 1070 603L1200 640H370z" fill="#0a0b0d"/>`;
+ out+=`<path d="M560 477C700 476 830 486 915 504S1010 536 1062 552" fill=none stroke="${RD}" stroke-width=1.6 />`;
+ if(B){out+=`<g id=bull></g>`;
+ oracle(633,511,254,37); T('Red Bull',903,497.5,17,118,{f:'700 100px Jost',fill:RD}); T('HONDA',1031,493,11.5,84,{f:'800 100px Roboto Slab'});
+ T('1',1026,464,25,17,{f:'900 100px Archivo',fill:RD}); 
+ T('Mobil <tspan fill="#ff2a3c">1</tspan>',930,561,8,44,{f:'700 100px Jost'}); T('Castore',988,561,7.5,40,{f:'700 100px Jost'}); }
+ T('CIVIC',692,477,8,38,{f:'700 100px Archivo'});
+}
+if(k=='plate'){ vb='-3 370 1306 265'; out+=`<rect x=-3 y=370 width=1306 height=265 fill="${NV}"/>`;
+ T('M<tspan fill="#ff2a3c">o</tspan>bil',137,543,14,52,{f:'700 100px Jost'}); out+=`<path d="M60 596h130v8H60z" fill="${RD}"/>`;
+ out+=`<path d="M1178 457h101l-4 32h-81z" fill="${RD}"/>`; T('ORACLE',1236,473,13,66,{f:'800 100px Archivo;font-stretch:125%'}); bybit(1245,510,12,54);
+ const c=`<ellipse cx=482 cy=592 rx=36 ry=14.5 fill="#c4141f"/><ellipse cx=482 cy=592 rx=34 ry=12.8 fill="${YE}"/>`; }
+if(k=='rauch'){ vb='0 0 200 80'; out+=`<ellipse cx=100 cy=40 rx=99 ry=39 fill="#c4141f"/><ellipse cx=100 cy=40 rx=93 ry=34 fill="${YE}"/><circle cx=32 cy=40 r=9 fill="${RD}"/>`; T('RAUCH',112,40,24,118,{f:'800 100px Jost',fill:'#0d6b38'}); }
+if(k=='tyre'){ vb='-100 -100 200 200'; out+=`<rect x=-100 y=-100 width=200 height=200 fill="#0d0d0e"/>`; const Y='#f2c81e',P=(r,a)=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)];
+ const arc=(r,a,b,w,c)=>{const p=P(r,a),q=P(r,b);out+=`<path d="M${p}A${r} ${r} 0 ${b-a>180?1:0} 1 ${q}" fill=none stroke="${c}" stroke-width=${w} />`};
+ for(const o of[0,180]) arc(82,o+212-0,o+294,7.5,Y);
+ out+=`<defs><path id=c1 d="M${P(77.5,-62)}A77.5 77.5 0 0 1 ${P(77.5,62)}"/><path id=c2 d="M${P(77.5,118)}A77.5 77.5 0 0 1 ${P(77.5,242)}"/></defs><text style="font:italic 900 15px Archivo;letter-spacing:1px" fill="${Y}" text-anchor=middle><textPath href="#c1" startOffset=50%>P ZERO</textPath></text><text style="font:800 14px Archivo;letter-spacing:1px" fill="${Y}" text-anchor=middle><textPath href="#c2" startOffset=22%>PIRELLI</textPath></text>`;
+ out+=`<circle r=70 fill=none stroke="#d3122c" stroke-width=2.6 />`; }
+document.body.innerHTML=`<svg viewBox="${vb}" preserveAspectRatio=none>${out}</svg>`;
+const NS='http://www.w3.org/2000/svg';
+document.fonts.ready.then(async()=>{ await Promise.all(['700 50px Jost','800 50px Jost','700 50px Barlow','800 50px "Roboto Slab"','900 50px Archivo','800 50px Archivo','italic 900 50px Archivo'].map(f=>document.fonts.load(f)));
+ for(const g of document.querySelectorAll('.fit')){const t=g.firstChild,d=g.dataset,b=t.getComputedTextLength();const cap=70; const sx=d.w/b*(R?-1:1),sy=d.h/cap; t.setAttribute('transform',`translate(${d.x} ${+d.y+d.h/2}) scale(${sx} ${sy}) translate(${-b/2} 0)`)}
+ const mk=(el,u,c,x,y,w,h)=>{const id='m'+Math.random().toString(36).slice(2);el.insertAdjacentHTML('beforeend',`<mask id=${id} maskUnits=userSpaceOnUse x=${x} y=${y} width=${w} height=${h} style="mask-type:alpha"><image href="${u}" x=${x} y=${y} width=${w} height=${h} preserveAspectRatio=none /></mask><rect x=${x} y=${y} width=${w} height=${h} fill="${c}" mask="url(#${id})"/>`)};
+ const b=document.getElementById('bull'); if(b){ b.insertAdjacentHTML('beforeend',`<path d="M700 396H815L790 440 760 470H733L700 455z" fill="${YE}"/>`); mk(b,'bull_all.png',YE,728,396,284,90); mk(b,'bull_red.png',RD,728,396,284,90);
+  const n=document.getElementById('nb'); n.insertAdjacentHTML('beforeend','<g transform="translate(-765 -400)"></g>'); mk(n.firstChild,'bull_all.png',YE,728,396,284,90); mk(n.firstChild,'bull_red.png',RD,728,396,284,90); }
+});
+</script>

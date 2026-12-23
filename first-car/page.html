@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf8><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500&family=Unbounded:wght@200;300;400&family=Figtree:wght@400;500&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#111 center/1920px 1080px}
+.a{position:absolute}svg{position:absolute;inset:0}
+nav{position:absolute;left:56px;right:56px;top:40px;display:flex;justify-content:space-between;align-items:center}nav div{display:flex;gap:40px;align-items:center}.night nav{left:0;right:0;top:0;height:72px;padding:0 56px;background:#06080b}.night .steps{list-style:none;padding:0;right:56px;top:112px;text-align:right}.night .steps li{padding:8px 0;color:#aab6c1;font-size:18px}.night .steps li.on{color:#ff4a38;font-weight:500;font-size:22px}
+/* red */
+.red{font:500 19px/1.4 Archivo;color:#fff}.red .logo{font-weight:850;font-stretch:125%;font-size:22px;letter-spacing:-.02em}
+.red .btn{background:#120302;color:#fff;padding:14px 24px;border-radius:0}
+.red h1{font:850 76px/.94 Archivo;font-stretch:112%;letter-spacing:-.035em}
+.red h2{font:850 92px/.98 Archivo;font-stretch:112%;letter-spacing:-.04em}
+.red .steps{list-style:none;padding:0;right:56px;top:50%;transform:translateY(-50%);text-align:right}.red .steps li{padding:9px 0;opacity:.62;font-size:18px}.red .steps li.on{opacity:1;font-weight:800;font-size:22px}
+.lab{font:600 17px/1.25 Archivo;color:#fff}.lab b{display:block;font-weight:800;font-size:19px}
+/* salt */
+.salt{font:500 18px/1.55 Figtree;color:#0d3a2a}.salt .logo{font:500 30px 'Bodoni Moda'}.salt h1{font:italic 500 66px/1.02 'Bodoni Moda';letter-spacing:-.02em;color:#0b3325}
+/* plan */
+.plan{font:500 18px/1.35 Barlow;color:#1b1c1d}.plan .logo{font:700 30px 'Barlow Condensed'}.plan h1{font:600 104px/.86 'Barlow Condensed';letter-spacing:-.02em}.plan text{font:500 18px Barlow;fill:#1b1c1d}.plan text.o{fill:#c93a00;font-weight:500}
+/* night */
+.night{font:400 17px/1.55 Figtree;color:#dfe7ee}.night .logo{font:400 20px Unbounded}.night h1{font:200 82px/1.08 Unbounded;letter-spacing:-.045em;color:#fff}
+</style><body><script>
+const N=(l,b='Reserve')=>`<nav><span class=logo>Nacre</span><div><span>The car</span><span>Inside</span><span>Drive</span><span class=btn>${b}</span></div></nav>`;
+const P={
+red:()=>N('')+`<h1 class=a style="left:56px;bottom:56px;font-size:58px;width:330px;line-height:.95">Red on the outside.</h1>
+<div class=a style="right:56px;bottom:56px;width:560px;text-align:right"><h1 style="font-size:58px;line-height:.95">The gold<br>is under it.</h1><p style="margin-top:22px;font-size:21px">Scroll once to lift the shell.</p></div>`,
+lift:()=>N('')+`<ol class="a steps" ><li>Whole<li class=on>Shell<li>Doors<li>Engine<li>Every part</ol>
+<div class=a style="right:56px;bottom:56px;width:460px;text-align:right"><h2>Lift the shell.</h2><p style="margin-top:20px;font-size:21px">Five panels come away together. The car underneath could still drive off.</p></div>`+L([[1215,500,1650,335,'Twelve cylinders','6.5 litres, one trumpet each','s'],[1180,690,1650,690,'Carbon tub','The part everything bolts to','s']].slice(0,0)),
+full:()=>N('')+`<ol class="a steps" style="top:47%"><li>Whole<li>Shell<li>Doors<li>Engine<li class=on>Every part</ol>
+<h2 class=a style="left:56px;top:128px;width:560px">Nothing left to hide.</h2>
+<p class=a style="right:56px;bottom:56px;width:350px;text-align:right;font-size:21px">Point at any piece to bring it forward. Scroll back and it all goes home.</p>`+L(FULL),
+salt:()=>`<nav style="top:36px"><div style="width:420px"><span>The car</span><span>Inside</span></div><span class=logo>Nacre</span><div style="width:420px;justify-content:flex-end"><span>Drive</span><span style="border-bottom:1.5px solid">Reserve</span></div></nav>
+<h1 class=a style="left:120px;bottom:64px;width:900px">One line, drawn nose to tail.</h1><p class=a style="right:138px;bottom:70px;width:330px;font-size:19px">A twelve-cylinder grand tourer. Scroll, and the line comes apart.</p>`,
+plan:()=>N('')+PLAN()+`<h1 class=a style="left:56px;bottom:44px">Half dressed.</h1><p class=a style="left:640px;bottom:54px;width:400px;font-size:20px">One side is the car you see. The other is the car that does the work. Scroll to swap them.</p>`,
+nlift:()=>N('')+`<ol class='a steps'><li>Whole<li class=on>Shell<li>Doors<li>Engine<li>Every part</ol><h1 class=a style="left:56px;bottom:60px">Lights stay on.<br>Shell comes off.</h1>`,
+nfull:()=>N('')+`<ol class='a steps'><li>Whole<li>Shell<li>Doors<li>Engine<li class=on>Every part</ol><h1 class=a style="left:56px;bottom:60px">Down to<br>the last bolt.</h1>`,
+night:()=>N('')+`<h1 class=a style="left:56px;bottom:60px;width:900px">Follow the<br>red line.</h1><p class=a style="left:700px;bottom:66px;width:240px;font-size:19px">Scroll to walk around it. Stop, and it opens.</p>`};
+function L(a){return `<svg width=1920 height=1080>`+a.map(([x,y,X,Y])=>`<path d="M${x} ${y}L${X} ${Y}" stroke="#fff" stroke-width=1.5 fill=none /><circle cx=${x} cy=${y} r=5 fill="#fff"/>`).join('')+`</svg>`+a.map(([x,y,X,Y,t,s,al])=>`<div class="a lab" style="top:${Y-13}px;${X<x?`right:${1920-X+12}px;text-align:right`:`left:${X+12}px`}"><b>${t}</b>${s}</div>`).join('')}
+const FULL=[[1175,290,1000,60,'V12 engine','Gold is the heat shield'],[1385,540,1420,790,'Rear suspension','Double wishbone, coil spring'],[900,690,560,1010,'Carbon tub','']].slice(0,0);
+const T=(x,y,t,c='',a='start')=>`<text x=${x} y=${y} class="${c}" text-anchor=${a}>${t}</text>`;
+function PLAN(){const l=(d,c='#1b1c1d',w=1.2,x='')=>`<path d="${d}" stroke="${c}" stroke-width=${w} fill=none ${x} />`;const o='#d94200';
+return `<svg width=1920 height=1080>`+l('M60 540H222M1684 540H1860',o,2,'stroke-dasharray="22 7 4 7"')+T(60,526,'Cut line','o')
++l('M515 880V936M1379 884V936M515 926H1379')+l('M515 926l12 -5v10zM1379 926l-12 -5v10z')+T(947,918,'Wheelbase 2,680 mm','','middle')
++l('M1700 216H1790M1500 864H1790M1780 216V864')+T(1796,400,'2,000 mm')
++l('M1238 610L1290 985H1310','#d94200',1.6)+`<circle cx=1238 cy=610 r=5 fill="${o}"/>`+T(1318,991,'V12, 6.5 litres')
++l('M895 650L1120 985V1010','none',0)+l('M1400 700L1560 985H1580','#d94200',1.6)+`<circle cx=1400 cy=700 r=5 fill="${o}"/>`+T(1588,991,'Coil-over, adjustable')
++`</svg>`}
+const [k,img]=location.hash.slice(1).split(',');document.body.className=k=='lift'||k=='full'?'red':k[0]=='n'?'night':k;document.body.style.backgroundImage=`url(raw/${img}.png)`;document.body.innerHTML=P[k]()
+</script>
